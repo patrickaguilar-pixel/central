@@ -1133,6 +1133,20 @@ h1{font-size:24px;letter-spacing:-.02em}
  .main>.ask{bottom:calc(62px + env(safe-area-inset-bottom) + 70px);width:calc(100% - 24px);padding:0 12px}
  .content{padding-bottom:110px!important}
 }
+
+/* ===== ocultar barra lateral ===== */
+.brand .side-tog{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--faint);cursor:pointer}
+.brand .side-tog:hover{background:var(--panel2);color:var(--text)}
+.brand .side-tog .ic,.side-open .ic{width:18px;height:18px}
+.side-open{display:none;position:fixed;top:14px;left:14px;z-index:30;width:38px;height:38px;place-items:center;border:1px solid var(--line2);border-radius:10px;background:rgba(25,30,42,.92);backdrop-filter:blur(10px);color:var(--muted);cursor:pointer;box-shadow:0 8px 20px -10px rgba(0,0,0,.8)}
+.side-open:hover{color:var(--text);border-color:#3f74f6}
+.app.side-collapsed{grid-template-columns:1fr}
+.app.side-collapsed.with-detail{grid-template-columns:1fr 520px}
+.app.side-collapsed .sidebar{display:none}
+.app.side-collapsed .side-open{display:grid}
+.app.side-collapsed .content{padding-left:72px}
+.app.side-collapsed ~ .pl-float,.app.side-collapsed .pl-float{left:28px}
+@media (max-width:900px){ .brand .side-tog,.side-open,.app.side-collapsed .side-open{display:none!important} .app.side-collapsed .sidebar{display:flex} .app.side-collapsed .content{padding-left:14px} }
 #loginGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#1a2440 0%,#0c0f15 60%);padding:24px}
 #loginGate .lg-box{width:min(360px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 #loginGate .lg-logo{width:64px;height:64px;border-radius:18px;background:#3f74f6;display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px -12px rgba(63,116,246,.8)}
@@ -1146,8 +1160,9 @@ h1{font-size:24px;letter-spacing:-.02em}
 </head>
 <body spellcheck="true">
 <div class="app" id="app">
+  <button type="button" class="side-open" id="sideOpen" title="Mostrar barra lateral" aria-label="Mostrar barra lateral"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="logo" id="logo"></span>Central</div>
+    <div class="brand"><span class="logo" id="logo"></span>Central<button type="button" class="side-tog" id="sideTog" title="Ocultar barra lateral" aria-label="Ocultar barra lateral"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
     <nav id="nav"></nav>
     <div class="section-label">Áreas <button class="icon-btn" id="manageAreas" title="Gerenciar áreas"></button></div>
     <nav id="areasNav"></nav>
@@ -2595,6 +2610,12 @@ $('#miniCal').onclick=e=>{
 $('#helpBtn').onclick=e=>{ e.stopPropagation(); $('#helpCard').classList.toggle('hidden'); };
 document.addEventListener('mousedown',e=>{ if(!e.target.closest('#helpCard')&&!e.target.closest('#helpBtn')) $('#helpCard').classList.add('hidden'); });
 $('#alerts').onclick=e=>{ if(e.target.closest('[data-goto]')) setView('today'); };
+(function(){ const K='central.sideCollapsed'; const app=document.querySelector('.app');
+  const set=v=>{ app.classList.toggle('side-collapsed',v); try{ localStorage.setItem(K,v?'1':'0'); }catch(e){} };
+  try{ if(localStorage.getItem(K)==='1') app.classList.add('side-collapsed'); }catch(e){}
+  $('#sideTog').onclick=()=>set(true); $('#sideOpen').onclick=()=>set(false);
+  document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='.'){ e.preventDefault(); set(!app.classList.contains('side-collapsed')); } });
+})();
 $('#backupBtn').onclick=()=>{ $('#sidebar').classList.remove('open'); openBackup(); };
 $('#lockCtl').onclick=e=>{ if(e.target.closest('#lockNowBtn')) lockNow(); };
 $('#list').addEventListener('click',e=>{ if(e.target.closest('#unlockHere')) setView(view);

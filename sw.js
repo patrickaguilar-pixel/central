@@ -1,5 +1,5 @@
 /* rede primeiro: sempre a versão mais nova; cache só para abrir sem internet */
-const C='central-1795013609';
+const C='central-1796305169';
 self.addEventListener('install',e=>{ self.skipWaiting(); });
 self.addEventListener('activate',e=>{ e.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch',e=>{
