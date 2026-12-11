@@ -1,0 +1,8 @@
+name = "central-mcp"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[vars]
+# ids de áreas com senha que o Claude PODE acessar (separados por vírgula). Vazio = nenhuma.
+LIBERAR_AREAS = ""
