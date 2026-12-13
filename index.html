@@ -1147,6 +1147,41 @@ h1{font-size:24px;letter-spacing:-.02em}
 .app.side-collapsed .content{padding-left:72px}
 .app.side-collapsed ~ .pl-float,.app.side-collapsed .pl-float{left:28px}
 @media (max-width:900px){ .brand .side-tog,.side-open,.app.side-collapsed .side-open{display:none!important} .app.side-collapsed .sidebar{display:flex} .app.side-collapsed .content{padding-left:14px} }
+
+/* ===== espaços ===== */
+.brand{position:relative}
+.sp-trig{display:flex;align-items:center;gap:9px;background:none;border:0;color:inherit;font:inherit;font-weight:700;padding:4px 6px;margin:-4px -6px;border-radius:10px;cursor:pointer;min-width:0}
+.sp-trig:hover{background:var(--panel2)}
+.sp-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.sp-chev .ic{width:14px;height:14px;color:var(--faint);transform:rotate(90deg)}
+.sp-emo{font-size:15px;line-height:1}
+.brand .logo{flex:0 0 auto}
+.sp-pop{position:fixed;top:60px;left:12px;z-index:60;width:250px;background:#191e2a;border:1px solid var(--line2);border-radius:14px;padding:6px;box-shadow:0 22px 50px -16px rgba(0,0,0,.9)}
+.sp-pop.hidden{display:none}
+.sp-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:8px 10px 6px}
+.sp-it{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--text);font:inherit;font-weight:500;font-size:14px;padding:9px 10px;border-radius:9px;cursor:pointer;text-align:left}
+.sp-it:hover{background:var(--panel2)}
+.sp-it.on{background:rgba(63,116,246,.14)}
+.sp-ic{width:22px;text-align:center;font-size:16px}
+.sp-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-lk .ic,.sp-ok .ic,.sp-act .ic{width:15px;height:15px}
+.sp-lk{color:var(--faint)} .sp-ok{color:#7fa3ff}
+.sp-act{color:var(--muted)} .sp-act .ic{margin:0 3px}
+.sp-sep{height:1px;background:var(--line);margin:6px 4px}
+.sp-ems{display:flex;flex-wrap:wrap;gap:6px}
+.sp-ems .em{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);font-size:18px;cursor:pointer}
+.sp-ems .em.on{border-color:#3f74f6;background:rgba(63,116,246,.18)}
+.sp-ck{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:4px 0 8px}
+.sp-del{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.danger-t{color:var(--danger)!important}
+#spGate{position:fixed;inset:0;z-index:150;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#1a2440 0%,#0c0f15 60%);padding:24px}
+#spGate .sg-box{width:min(360px,100%);text-align:center;display:flex;flex-direction:column;gap:10px}
+#spGate .sg-ic{font-size:40px}
+#spGate h2{margin:0;font-size:24px}
+#spGate p{margin:0 0 6px;color:var(--muted)}
+#spGate .btn.primary{justify-content:center;height:46px}
+#spGate .sg-or{margin-top:14px;font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+#spGate .sg-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #loginGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(1200px 600px at 50% -10%,#1a2440 0%,#0c0f15 60%);padding:24px}
 #loginGate .lg-box{width:min(360px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
 #loginGate .lg-logo{width:64px;height:64px;border-radius:18px;background:#3f74f6;display:grid;place-items:center;color:#fff;box-shadow:0 14px 34px -12px rgba(63,116,246,.8)}
@@ -1162,7 +1197,7 @@ h1{font-size:24px;letter-spacing:-.02em}
 <div class="app" id="app">
   <button type="button" class="side-open" id="sideOpen" title="Mostrar barra lateral" aria-label="Mostrar barra lateral"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="logo" id="logo"></span>Central<button type="button" class="side-tog" id="sideTog" title="Ocultar barra lateral" aria-label="Ocultar barra lateral"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
+    <div class="brand"><button type="button" class="sp-trig" id="spTrig" title="Trocar de espaço"><span class="logo" id="logo"></span><span class="sp-name" id="spName">Central</span><span class="sp-chev" id="spChev"></span></button><div class="sp-pop hidden" id="spPop"></div><button type="button" class="side-tog" id="sideTog" title="Ocultar barra lateral" aria-label="Ocultar barra lateral"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button></div>
     <nav id="nav"></nav>
     <div class="section-label">Áreas <button class="icon-btn" id="manageAreas" title="Gerenciar áreas"></button></div>
     <nav id="areasNav"></nav>
@@ -2966,13 +3001,170 @@ function setupDictation(){
 
 /* ---------- inicialização ---------- */
 function paintStatic(){
-  $('#logo').innerHTML=ic('layers'); $('#manageAreas').innerHTML=ic('sliders');
+  paintSpace(); $('#manageAreas').innerHTML=ic('sliders');
   $('#modFin').innerHTML=ic('wallet')+'Finanças<span class="soon">em breve</span>';
   $('#modEmp').innerHTML=ic('brief')+'Empresa<span class="soon">em breve</span>';
   $('#backupBtn').innerHTML=ic('copy')+'Transferir dados';
   $('#menuBtn').innerHTML=ic('menu'); $('#capIc').innerHTML=ic('pen'); $('#capIc').querySelector('svg').style.color='var(--faint)';
   $('#micBtn').innerHTML=ic('mic'); $('#addIc').innerHTML=ic('plus'); $('#modalClose').innerHTML=ic('x');
 }
+
+/* ---------- espaços (perfis) ---------- */
+let rawDb=null, spaces=[{id:'main',name:'Principal',icon:'🏠'}], spaceId='main';
+const SP_KEY='central.space', SP_OK='central.spaceOk';
+const spColl=n=>spaceId==='main'?n:n+'__'+spaceId;
+function spaceDb(r){ return {
+  collection:n=>r.collection(spColl(n)),
+  doc:p=>{ const [c,id]=p.split('/'); if(spaceId==='main') return r.doc(p); return c==='config'?r.doc('config/'+id+'__'+spaceId):r.doc(spColl(c)+'/'+id); } }; }
+const curSpace=()=>spaces.find(x=>x.id===spaceId)||spaces[0];
+function saveSpaces(){ if(rawDb) return rawDb.doc('config/spaces').set({spaces:spaces.map(x=>Object.assign({},x))}); }
+function spOkGet(){ try{ return sessionStorage.getItem(SP_OK)||''; }catch(e){ return ''; } }
+function spOkSet(id){ try{ sessionStorage.setItem(SP_OK,id); }catch(e){} }
+function goSpace(id){ try{ localStorage.setItem(SP_KEY,id); localStorage.removeItem('central.view'); }catch(e){} location.reload(); }
+function paintSpace(){
+  const c=curSpace(); $('#spName').textContent=c.id==='main'&&c.name==='Principal'?'Central':c.name;
+  $('#logo').innerHTML=c.icon&&c.id!=='main'?`<span class="sp-emo">${esc(c.icon)}</span>`:ic('layers');
+  $('#spChev').innerHTML=ic('chev'); document.title=(c.id==='main'?'':c.name+' · ')+'Central';
+}
+function spPopRender(){
+  const pop=$('#spPop');
+  pop.innerHTML=`<div class="sp-h">Espaços</div>`+spaces.map(x=>`<button type="button" class="sp-it ${x.id===spaceId?'on':''}" data-sp="${esc(x.id)}">
+      <span class="sp-ic">${x.icon?esc(x.icon):'🏠'}</span><span class="sp-n">${esc(x.name)}</span>${x.lock?`<span class="sp-lk">${ic('lock')}</span>`:''}${x.id===spaceId?`<span class="sp-ok">${ic('check')}</span>`:''}</button>`).join('')+
+    `<div class="sp-sep"></div><button type="button" class="sp-it sp-act" data-spnew>${ic('plus')}<span class="sp-n">Novo espaço</span></button>
+     <button type="button" class="sp-it sp-act" data-spedit>${ic('sliders')}<span class="sp-n">Editar este espaço</span></button>`;
+}
+let spHideT=null;
+function spOpen(){ clearTimeout(spHideT); spPopRender(); const pop=$('#spPop'), r=$('#spTrig').getBoundingClientRect(); pop.style.left=Math.max(8,r.left)+'px'; pop.style.top=(r.bottom+6)+'px'; pop.classList.remove('hidden'); }
+function spClose(){ $('#spPop').classList.add('hidden'); }
+function askSpacePin(sp,onOk,opts){
+  opts=opts||{};
+  openModal(opts.title||('Entrar em '+sp.name),`<p class="muted" style="margin-top:0">${opts.msg||'Este espaço tem senha.'}</p><input type="password" id="spPin" class="pin-in" autocomplete="current-password" placeholder="Senha do espaço"><div class="pin-err" id="spPinErr"></div>`,
+    `<button class="btn" id="spPinCancel">Cancelar</button><button class="btn primary" id="spPinOk">${ic('unlock')}${opts.btn||'Entrar'}</button>`);
+  let fails=0, until=0;
+  const go=async()=>{ if(Date.now()<until){ $('#spPinErr').textContent='Muitas tentativas. Aguarde alguns segundos.'; return; }
+    const v=$('#spPin').value; if(!v) return;
+    if(await hashPin(v,sp.lock.salt)===sp.lock.hash){ closeModal(); onOk(); }
+    else { fails++; if(fails>=5){ until=Date.now()+30000; fails=0; } $('#spPinErr').textContent='Senha incorreta.'; $('#spPin').select(); } };
+  $('#spPinOk').onclick=go; $('#spPinCancel').onclick=closeModal; $('#spPin').onkeydown=e=>{ if(e.key==='Enter') go(); };
+  setTimeout(()=>$('#spPin').focus(),30);
+}
+function switchSpace(id){
+  spClose(); if(id===spaceId) return;
+  const sp=spaces.find(x=>x.id===id); if(!sp) return;
+  if(sp.lock) askSpacePin(sp,()=>{ spOkSet(sp.id); goSpace(sp.id); }); else { spOkSet(sp.id); goSpace(sp.id); }
+}
+const SP_EMOJIS=['🏠','💼','💧','🌦️','⭐','🧠','📊','💰','🏢','📁','🎯','🧪','🗺️','🛰️','📚','❤️','🏋️','🚗','✈️','🔒'];
+function spaceForm(sp,isNew){
+  const ems=SP_EMOJIS.map(e=>`<button type="button" class="em ${sp.icon===e?'on':''}" data-spem="${e}">${e}</button>`).join('');
+  return `<label class="lbl">Nome</label><input id="spNm" class="pin-in" value="${esc(sp.name||'')}" placeholder="Ex.: Trabalho, Finanças, Pessoal" maxlength="40">
+    <label class="lbl" style="margin-top:12px">Ícone</label><div class="sp-ems">${ems}</div>
+    <label class="lbl" style="margin-top:12px">Senha <span class="muted small">(opcional — pedida sempre que entrar neste espaço)</span></label>
+    ${!isNew&&sp.lock?`<label class="sp-ck"><input type="checkbox" id="spRmLock"> Remover a senha</label>`:''}
+    <input type="password" id="spP1" class="pin-in" placeholder="${!isNew&&sp.lock?'Nova senha (deixe vazio para manter)':'Senha (deixe vazio para não ter)'}" autocomplete="new-password">
+    <input type="password" id="spP2" class="pin-in" placeholder="Repita a senha" autocomplete="new-password" style="margin-top:8px">
+    ${isNew?`<label class="lbl" style="margin-top:12px">Importar <span class="muted small">(opcional — cole um código de "Transferir dados")</span></label><textarea id="spImp" class="bk-ta" placeholder="CENTRALDATA1:…"></textarea>`:''}
+    <div class="pin-err" id="spErr"></div>`;
+}
+function bindSpEmojis(sp){ $$('#modalBody [data-spem]').forEach(b=>b.onclick=()=>{ sp.icon=b.dataset.spem; $$('#modalBody [data-spem]').forEach(x=>x.classList.toggle('on',x===b)); }); }
+async function readLock(cur){
+  const a=$('#spP1').value, b=$('#spP2').value;
+  if($('#spRmLock')&&$('#spRmLock').checked) return {lock:null};
+  if(!a&&!b) return {lock:cur||null};
+  if(a.length<4) return {err:'Use pelo menos 4 caracteres na senha.'};
+  if(a!==b) return {err:'As senhas não são iguais.'};
+  const salt=uid()+uid(); return {lock:{salt,hash:await hashPin(a,salt)}};
+}
+function openNewSpace(){
+  spClose(); if(!rawDb) return toast('Sem conexão com o armazenamento.');
+  const sp={id:uid(),name:'',icon:'💼'};
+  openModal('Novo espaço',spaceForm(sp,true),`<button class="btn" id="spCancel">Cancelar</button><button class="btn primary" id="spSave">${ic('plus')}Criar e entrar</button>`);
+  bindSpEmojis(sp); setTimeout(()=>$('#spNm').focus(),30);
+  $('#spCancel').onclick=closeModal;
+  $('#spSave').onclick=async()=>{
+    const name=$('#spNm').value.trim(); if(!name) return $('#spErr').textContent='Dê um nome ao espaço.';
+    const L=await readLock(null); if(L.err) return $('#spErr').textContent=L.err;
+    let imp=null; const code=$('#spImp').value.trim(); if(code){ try{ imp=bkDecode(code); }catch(e){ return $('#spErr').textContent=e.message||'Código inválido.'; } }
+    $('#spSave').disabled=true;
+    sp.name=name; if(L.lock) sp.lock=L.lock;
+    try{
+      if(imp){ const col='items__'+sp.id;
+        await Promise.all(imp.items.filter(x=>x&&x.id).map(raw=>{ const it=Object.assign({},raw); const id=String(it.id); delete it.id; return rawDb.doc(col+'/'+id).set(it); }));
+        const st=imp.settings||{}; await rawDb.doc('config/settings__'+sp.id).set({areas:Array.isArray(st.areas)?st.areas:[],pin:st.pin&&st.pin.hash?st.pin:null,sheet:st.sheet||{}}); }
+      else await rawDb.doc('config/settings__'+sp.id).set({areas:[],pin:null,sheet:{}});
+      spaces.push(sp); await saveSpaces();
+      spOkSet(sp.id); goSpace(sp.id);
+    }catch(e){ $('#spSave').disabled=false; $('#spErr').textContent='Não consegui criar agora. Tente de novo.'; }
+  };
+}
+function openEditSpace(ok){
+  spClose(); const cur=curSpace();
+  if(cur.lock&&!ok) return askSpacePin(cur,()=>openEditSpace(true),{title:'Editar '+cur.name,msg:'Confirme a senha deste espaço para editá-lo.',btn:'Continuar'});
+  const sp=Object.assign({},cur);
+  openModal('Editar espaço',spaceForm(sp,false)+(sp.id!=='main'?`<div class="sp-del"><button type="button" class="btn small danger-t" id="spDel">${ic('trash')}Excluir este espaço…</button></div>`:''),
+    `<button class="btn" id="spCancel">Cancelar</button><button class="btn primary" id="spSave">${ic('check')}Salvar</button>`);
+  bindSpEmojis(sp); $('#spCancel').onclick=closeModal;
+  $('#spSave').onclick=async()=>{
+    const name=$('#spNm').value.trim(); if(!name) return $('#spErr').textContent='Dê um nome ao espaço.';
+    const L=await readLock(cur.lock); if(L.err) return $('#spErr').textContent=L.err;
+    const i=spaces.findIndex(x=>x.id===cur.id); const nx=Object.assign({},spaces[i],{name,icon:sp.icon}); if(L.lock) nx.lock=L.lock; else delete nx.lock;
+    spaces[i]=nx; await saveSpaces(); closeModal(); paintSpace(); toast('Espaço salvo ✓');
+  };
+  const del=$('#spDel'); if(del) del.onclick=()=>{
+    const n=items.length;
+    if(prompt(`Excluir o espaço "${cur.name}"${n?` e as ${n} tarefas dele`:''}? Isso não pode ser desfeito.\n\nPara confirmar, digite o nome do espaço:`)!==cur.name) return toast('Exclusão cancelada.');
+    items.forEach(it=>enqueue(it.id,()=>db.doc('items/'+it.id).delete()));
+    enqueue('__settings',()=>db.doc('config/settings').delete());
+    spaces=spaces.filter(x=>x.id!==cur.id); saveSpaces(); closeModal(); setTimeout(()=>goSpace('main'),600);
+  };
+}
+function spaceGate(sp){
+  return new Promise(res=>{
+    const el=document.createElement('div'); el.id='spGate';
+    const others=spaces.filter(x=>x.id!==sp.id&&!x.lock);
+    el.innerHTML=`<div class="sg-box"><div class="sg-ic">${esc(sp.icon||'🔒')}</div><h2>${esc(sp.name)}</h2><p>Digite a senha deste espaço.</p>
+      <input type="password" id="sgPin" class="pin-in" placeholder="Senha" autocomplete="current-password"><div class="pin-err" id="sgErr"></div>
+      <button class="btn primary" id="sgOk">${ic('unlock')}Entrar</button>
+      ${spaces.length>1?`<div class="sg-or">ou ir para</div><div class="sg-list">${spaces.filter(x=>x.id!==sp.id).map(x=>`<button class="btn small" data-sgo="${esc(x.id)}">${esc(x.icon||'🏠')} ${esc(x.name)}${x.lock?' 🔒':''}</button>`).join('')}</div>`:''}</div>`;
+    document.body.appendChild(el);
+    let fails=0, until=0;
+    const go=async()=>{ if(Date.now()<until){ $('#sgErr').textContent='Muitas tentativas. Aguarde alguns segundos.'; return; }
+      const v=$('#sgPin').value; if(!v) return;
+      if(await hashPin(v,sp.lock.salt)===sp.lock.hash){ spOkSet(sp.id); el.remove(); res(); }
+      else { fails++; if(fails>=5){ until=Date.now()+30000; fails=0; } $('#sgErr').textContent='Senha incorreta.'; $('#sgPin').select(); } };
+    $('#sgOk').onclick=go; $('#sgPin').onkeydown=e=>{ if(e.key==='Enter') go(); };
+    el.querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>{ const t=spaces.find(x=>x.id===b.dataset.sgo); if(t&&t.lock){ el.remove(); spaceGate(t).then(()=>goSpace(t.id)); } else { spOkSet(t.id); goSpace(t.id); } });
+    setTimeout(()=>$('#sgPin').focus(),50);
+  });
+}
+async function spaceBoot(r){
+  rawDb=r;
+  try{ spaceId=localStorage.getItem(SP_KEY)||'main'; }catch(e){ spaceId='main'; }
+  await new Promise(res=>{ let first=true;
+    r.doc('config/spaces').onSnapshot(sn=>{
+      if(sn.exists){ const d=sn.data(); if(Array.isArray(d.spaces)&&d.spaces.length) spaces=d.spaces.map(x=>Object.assign({},x)); }
+      if(!spaces.some(x=>x.id==='main')) spaces.unshift({id:'main',name:'Principal',icon:'🏠'});
+      if(first){ first=false; if(!spaces.some(x=>x.id===spaceId)) spaceId='main'; res(); }
+      paintSpace(); if(!$('#spPop').classList.contains('hidden')) spPopRender();
+    },()=>{ if(first){ first=false; spaceId='main'; res(); } });
+  });
+  paintSpace();
+  const sp=curSpace();
+  if(sp.lock&&spOkGet()!==sp.id) await spaceGate(sp);
+  return spaceDb(r);
+}
+(function(){
+  const trig=$('#spTrig'), pop=$('#spPop'), brand=trig.parentElement; document.body.appendChild(pop);
+  pop.addEventListener('mouseenter',()=>clearTimeout(spHideT)); if(window.matchMedia&&matchMedia('(hover:hover)').matches) pop.addEventListener('mouseleave',()=>{ clearTimeout(spHideT); spHideT=setTimeout(spClose,350); });
+  trig.onclick=e=>{ e.stopPropagation(); pop.classList.contains('hidden')?spOpen():spClose(); };
+  if(window.matchMedia&&matchMedia('(hover:hover)').matches){
+    brand.addEventListener('mouseenter',()=>{ clearTimeout(spHideT); spHideT=setTimeout(spOpen,250); });
+    brand.addEventListener('mouseleave',()=>{ clearTimeout(spHideT); spHideT=setTimeout(spClose,350); });
+  }
+  pop.onclick=e=>{ e.stopPropagation(); const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.sp) switchSpace(b.dataset.sp); else if('spnew' in b.dataset) openNewSpace(); else if('spedit' in b.dataset) openEditSpace(); };
+  document.addEventListener('click',e=>{ if(!pop.classList.contains('hidden')&&!brand.contains(e.target)&&!pop.contains(e.target)) spClose(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') spClose(); });
+})();
 async function useCap(name){
   for(let k=0;k<30&&!(window.claude&&window.claude.use);k++) await new Promise(r=>setTimeout(r,100));
   if(!(window.claude&&window.claude.use)) return null;
@@ -2989,6 +3181,7 @@ async function init(){
     banner('Não foi possível conectar ao banco de dados. Verifique a internet e recarregue.');
     renderMain();
   } else {
+    db=await spaceBoot(db);
     canSave=true;
     db.collection('items').onSnapshot(snap=>{
       items=snap.docs.map(d=>{const it=Object.assign({id:d.id},d.data()); if(it.subtasks) it.subtasks=it.subtasks.map(s=>Object.assign({},s)); if(dirty[d.id]) Object.assign(it,dirty[d.id]); return it;});
